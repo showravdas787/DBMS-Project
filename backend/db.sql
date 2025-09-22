@@ -1,0 +1,44 @@
+-- Database: lu_lost_and_found
+CREATE DATABASE IF NOT EXISTS `lu_lost_and_found` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `lu_lost_and_found`;
+
+CREATE TABLE IF NOT EXISTS students (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  student_id VARCHAR(100) NOT NULL UNIQUE,
+  batch TINYINT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS lost_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id VARCHAR(100) NOT NULL,
+  product VARCHAR(255) NOT NULL,
+  date_lost DATE NOT NULL,
+  location VARCHAR(255) NOT NULL,
+  notes TEXT,
+  returned TINYINT DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS found_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  lost_id INT NOT NULL,
+  processed_by VARCHAR(100) NOT NULL,
+  date_found DATE NOT NULL,
+  location VARCHAR(255),
+  notes TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (lost_id) REFERENCES lost_items(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS transactions (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id VARCHAR(100) NOT NULL,
+  product VARCHAR(255),
+  type ENUM('lost','found') NOT NULL,
+  event_date DATE NOT NULL,
+  location VARCHAR(255),
+  notes TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
